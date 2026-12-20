@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
+<link rel="canonical" href="https://site.yesudiatora.org/register.html">
 <meta charset="UTF-8">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>הרשמה לשנת תשפ״ח • יסודי התורה רעננה</title>
 <meta name="description" content="ההרשמה לשנת תשפ״ח בבית הספר יסודי התורה רעננה נפתחה. תלמוד תורה לבנים ובית יעקב לבנות, כיתות א׳–ח׳.">
@@ -356,7 +356,7 @@ section{padding:80px 0}
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>ליווי אישי של המזכירות עד הרישום</li>
 </ul>
 </div>
-<form id="regForm" name="registration-form" method="POST" action="/thank-you.html">
+<form id="regForm" name="registration-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
 <input type="hidden" name="form-name" value="registration-form">
 <p hidden><label>אל תמלאו: <input name="bot-field"></label></p>
 <h3>טופס הרשמה לתשפ״ח</h3>
@@ -406,7 +406,7 @@ section{padding:80px 0}
 </ul>
 <a class="btn wa" href="https://wa.me/97297746101" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>שליחת הודעה בווטסאפ</a>
 </div>
-<form id="contactForm" name="contact-form" method="POST" action="/thank-you.html">
+<form id="contactForm" name="contact-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
 <input type="hidden" name="form-name" value="contact-form">
 <p hidden><label>אל תמלאו: <input name="bot-field"></label></p>
 <h3>השאירו פרטים</h3>
@@ -453,7 +453,5 @@ const SHEET_URL='';
 const f=document.getElementById('regForm');
 if(f&&SHEET_URL)f.addEventListener('submit',()=>{const d=new URLSearchParams(new FormData(f));if(!d.get('bot-field'))navigator.sendBeacon(SHEET_URL,d)});
 }</script>
-<style>#pv[hidden]{display:none!important}</style><div id="pv" hidden style="position:fixed;inset:0;background:rgba(10,20,40,.6);display:grid;place-items:center;z-index:99"><div style="background:#fff;padding:30px;max-width:340px;text-align:center;font-family:Heebo;border-radius:18px"><b style="font-size:1.2em;color:#16285a">זו תצוגה מקדימה</b><p>באתר עצמו הטופס יישלח למזכירות ויעבור לדף התודה.</p><button class="btn" id="pvc" type="button">סגירה</button></div></div>
-<script>{const p=document.getElementById('pv');['regForm','contactForm'].forEach(id=>{const f=document.getElementById(id);if(f)f.addEventListener('submit',e=>{e.preventDefault();p.hidden=false;f.reset()})});document.getElementById('pvc').addEventListener('click',()=>{p.hidden=true});}</script>
 </body>
 </html>

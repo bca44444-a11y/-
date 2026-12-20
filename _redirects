@@ -1,1 +1,2 @@
-https://site.yesudiatora.org/*  /demo/:splat  200!
+https://site.yesudiatora.org/*  /site/:splat  200!
+/demo/*  /site/:splat  301

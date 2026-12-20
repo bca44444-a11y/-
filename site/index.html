@@ -132,6 +132,16 @@ section{padding:60px 0}
 .art.big .more{color:var(--gl);font-size:1.1rem}
 @media(max-width:900px){.arts{grid-template-columns:1fr 1fr;gap:16px}.art.big{flex-direction:column}.art.big .pic{min-height:220px}.art.big .txt{padding:26px}.art.big h3{font-size:1.6rem}}
 @media(max-width:560px){.arts{grid-template-columns:1fr}}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:34px}
+.sv{background:#fff;border-radius:22px;padding:28px 24px;box-shadow:0 14px 34px rgba(15,28,63,.1);border-top:5px solid var(--g);text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.sv .ic{width:62px;height:62px;border-radius:18px;background:linear-gradient(160deg,var(--n7),var(--n9));display:grid;place-items:center;margin-bottom:14px}
+.sv .ic svg{width:32px;height:32px;stroke:var(--gl);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv h3{margin:0 0 6px;font-family:'Frank Ruhl Libre',serif;font-size:1.4rem;color:var(--n9)}
+.sv p{margin:0 0 12px;color:var(--mu)}
+.sv .more{margin-top:auto;font-weight:800;color:var(--n7);cursor:pointer}
+@media(max-width:1000px){.svc{grid-template-columns:1fr 1fr;gap:16px}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(min-width:901px){.tm .pp:nth-child(1){order:2}.tm .pp:nth-child(2){order:1}.tm .pp:nth-child(3){order:3}}
 </style>
@@ -174,6 +184,14 @@ section{padding:60px 0}
 <a class="art" href="https://yesodei-hatorah.netlify.app/" target="_blank" rel="noopener"><div class="pic"><img src="images/fathers-sons.jpg" alt="אבות ובנים לומדים יחד" style="object-position:50% 35%"><span class="cat">חזון ותקנון</span></div><div class="txt"><h3>החזון והתקנון שלנו</h3><p>על מה בית הספר עומד, הדרך החינוכית שלנו והתקנון לחתימת ההורים.</p><span class="more">לקריאה ←</span></div></a>
 <a class="art" data-t="videos" href="#videos"><div class="pic"><img src="images/yachdav-day.jpg" alt="יום שיא של תנועת הנוער יחדיו"><span class="cat">חוויות</span></div><div class="txt"><h3>טיולים, ימי שיא ותנועת הנוער</h3><p>הצד החברתי של בית הספר: פעילויות, טיולים ושמחה.</p><span class="more">לסרטונים ←</span></div></a>
 <a class="art" data-t="contact" href="#contact"><div class="pic"><img src="images/chumash-party.jpg" alt="מסיבת חומש"><span class="cat">צור קשר</span></div><div class="txt"><h3>יש לכם שאלה?</h3><p>טלפון, ווטסאפ ומייל של המזכירות, בהר סיני 28 ברעננה.</p><span class="more">לפרטי הקשר ←</span></div></a>
+</div>
+<h2 style="margin-top:56px">שירותים <em>להורים</em></h2>
+<p class="sub">מה שמלווה את היום של הילד, מהבוקר ועד אחרי הצהריים.</p>
+<div class="svc">
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h3>צהרון</h3><p>בית הספר מפעיל צהרון לתלמידים אחרי שעות הלימודים.</p><a class="more" data-t="contact" href="#contact">לפרטים במזכירות ←</a></div>
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17h18M5 17V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/><path d="M5 11h14"/></svg></div><h3>הסעות מכפר סבא והוד השרון</h3><p>בית הספר מפעיל הסעות לתלמידים מכפר סבא ומהוד השרון.</p><a class="more" data-t="contact" href="#contact">לפרטים במזכירות ←</a></div>
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"/></svg></div><h3>הזנה</h3><p>בית הספר מציע הזנה לתלמידים במהלך יום הלימודים.</p><a class="more" data-t="contact" href="#contact">לפרטים במזכירות ←</a></div>
+<div class="sv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div><h3>חוגים</h3><p>חוגי העשרה לתלמידי בית הספר.</p><a class="more" data-t="contact" href="#contact">לפרטים במזכירות ←</a></div>
 </div>
 </div>
 </section>

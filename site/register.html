@@ -452,7 +452,7 @@ const close=()=>{lb.hidden=true};document.getElementById('lbx').addEventListener
 // כתובת הסקריפט של גיליון ההרשמות. כשהיא ריקה, ההרשמה נשמרת רק ב-Netlify.
 const SHEET_URL='https://script.google.com/macros/s/AKfycbzVOYGw-vs4w_IADOPSpZb75u56b3jn62atJMOXg7S9HTiJNDVb5DVZvDqE8F4xMN_o/exec';
 const f=document.getElementById('regForm');
-if(f&&SHEET_URL)f.addEventListener('submit',()=>{const d=new URLSearchParams(new FormData(f));if(!d.get('bot-field'))navigator.sendBeacon(SHEET_URL,d)});
+if(f&&SHEET_URL)f.addEventListener('submit',()=>{const d=new URLSearchParams(new FormData(f));if(!d.get('bot-field')){if(d.get('טלפון'))d.set('טלפון',"'"+d.get('טלפון'));navigator.sendBeacon(SHEET_URL,d)}});
 }</script>
 </body>
 </html>

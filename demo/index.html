@@ -105,10 +105,15 @@ nav.open{display:flex}
 section{padding:60px 0}
 }
 @media(max-width:520px){.vgrid{grid-template-columns:1fr}}
+.side-reg{position:fixed;left:0;top:50%;z-index:70;transform:translateY(-50%);writing-mode:vertical-rl;text-decoration:none;font-weight:900;font-size:1.25rem;letter-spacing:2px;color:var(--n9);background:linear-gradient(180deg,var(--gl),var(--g));padding:22px 12px;border-radius:0 16px 16px 0;box-shadow:0 10px 30px rgba(15,28,63,.3);animation:blink 1.4s ease-in-out infinite}
+.side-reg:hover{animation-play-state:paused;padding-left:18px}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(214,168,67,.7),0 10px 30px rgba(15,28,63,.3)}50%{opacity:.55;box-shadow:0 0 0 12px rgba(214,168,67,0),0 10px 30px rgba(15,28,63,.3)}}
+@media(max-width:900px){.side-reg{font-size:1.05rem;padding:16px 9px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="side-reg" href="register.html">רישום</a>
 <div class="demo">דוגמה לעיון בלבד • הסרטונים כאן הם תמונות לדוגמה</div>
 <header>
 <div class="wrap">
@@ -150,7 +155,7 @@ section{padding:60px 0}
 <div class="more"><a class="btn" data-t="videos">לכל הסרטונים</a></div>
 </div>
 </section>
-<div class="band"><div class="wrap"><h2>ההרשמה לתשפ״ח <em style="color:var(--gl)">נפתחה</em></h2><p>ממלאים טופס קצר, והמזכירות חוזרת אליכם להמשך הרישום.</p><a class="btn" href="#" data-reg>לטופס ההרשמה</a></div></div>
+<div class="band"><div class="wrap"><h2>ההרשמה לתשפ״ח <em style="color:var(--gl)">נפתחה</em></h2><p>ממלאים טופס קצר, והמזכירות חוזרת אליכם להמשך הרישום.</p><a class="btn" href="register.html">לטופס ההרשמה</a></div></div>
 </div>
 
 <div class="tab" id="videos">
@@ -213,8 +218,7 @@ const all=document.getElementById('all');all.innerHTML=V.map(card).join('');
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));all.querySelectorAll('.vc').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.c===b.dataset.f))});
 const m=document.getElementById('modal');
 document.addEventListener('click',e=>{const c=e.target.closest('.vc');if(c){document.getElementById('mi').src=c.querySelector('img').src;document.getElementById('mt').textContent=c.querySelector('b').textContent;m.hidden=false}
-const t=e.target.closest('[data-t]');if(t){e.preventDefault();show(t.dataset.t)}
-if(e.target.closest('[data-reg]')){e.preventDefault();alert('בדוגמה: כאן נפתח דף ההרשמה לתשפ״ח שכבר בנינו.')}});
+const t=e.target.closest('[data-t]');if(t){e.preventDefault();show(t.dataset.t)}});
 document.getElementById('mx').onclick=()=>m.hidden=true;m.onclick=e=>{if(e.target===m)m.hidden=true};
 function show(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('nav a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===id));document.getElementById('nav').classList.remove('open');scrollTo(0,0)}
 document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');

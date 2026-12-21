@@ -1,0 +1,5 @@
+# האתר הציבורי (תיקיית site/) עובר ל-Cloudflare Pages (site.yesudiatora.org).
+# ב-Netlify נשאר אתר החזון והתקנון. כדי לא לבזבז קרדיטים של Netlify,
+# שינוי שנוגע רק בתיקיית site/ לא מפורסם ב-Netlify.
+[build]
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)site'"

@@ -449,10 +449,12 @@ document.querySelectorAll('.gal figure').forEach(f=>f.addEventListener('click',(
 const close=()=>{lb.hidden=true};document.getElementById('lbx').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 }</script>
 <script>{
-// כתובת הסקריפט של גיליון ההרשמות. כשהיא ריקה, ההרשמה נשמרת רק ב-Netlify.
+// כתובת הסקריפט של גיליון ההרשמות. כשהיא ריקה, ההרשמה נשמרת רק ב-Netlify (בכתובת netlify.app).
 const SHEET_URL='https://script.google.com/macros/s/AKfycbzVOYGw-vs4w_IADOPSpZb75u56b3jn62atJMOXg7S9HTiJNDVb5DVZvDqE8F4xMN_o/exec';
 const f=document.getElementById('regForm');
-if(f&&SHEET_URL)f.addEventListener('submit',()=>{const d=new URLSearchParams(new FormData(f));if(!d.get('bot-field')){if(d.get('טלפון'))d.set('טלפון',"'"+d.get('טלפון'));navigator.sendBeacon(SHEET_URL,d)}});
+// באתר ב-Cloudflare אין טופסי Netlify: שולחים רק לגיליון ועוברים לדף התודה.
+const onNetlify=/\.netlify\.app$/.test(location.hostname);
+if(f&&SHEET_URL)f.addEventListener('submit',e=>{const d=new URLSearchParams(new FormData(f));if(!d.get('bot-field')){if(d.get('טלפון'))d.set('טלפון',"'"+d.get('טלפון'));if(!navigator.sendBeacon(SHEET_URL,d))fetch(SHEET_URL,{method:'POST',body:d,mode:'no-cors',keepalive:true}).catch(()=>{})}if(!onNetlify){e.preventDefault();setTimeout(()=>{location.href='thank-you.html'},300)}});
 }</script>
 </body>
 </html>

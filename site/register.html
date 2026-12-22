@@ -221,6 +221,7 @@ section{padding:80px 0}
 @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(214,168,67,.25),0 10px 25px rgba(214,168,67,.35)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.motto span,.hero .txt>*,.seal{opacity:1!important;transform:none!important}.steps::before{transform:none}html{scroll-behavior:auto}}
 @media(min-width:761px){.tm .pp:nth-child(1){order:2}.tm .pp:nth-child(2){order:1}.tm .pp:nth-child(3){order:3}}
+.back-home{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:85;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;background:#0f1c3f;color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:2px solid #d6a843;cursor:pointer;box-shadow:0 8px 22px rgba(15,28,63,.3)}.back-home:hover{background:#20397a}.back-home:focus-visible{outline:3px solid #d6a843;outline-offset:2px}@media print{.back-home{display:none}}@media(max-width:760px){.back-home{bottom:calc(84px + env(safe-area-inset-bottom));min-height:46px;font-size:16px;padding:0 16px}}
 </style>
 </head>
 <body>
@@ -459,5 +460,7 @@ if(f&&SHEET_URL)f.addEventListener('submit',e=>{const d=new URLSearchParams(new 
 const c=document.getElementById('contactForm');
 if(c&&SHEET_URL&&!onNetlify)c.addEventListener('submit',e=>{e.preventDefault();const s=new FormData(c);if(!s.get('bot-field')){const d=new URLSearchParams();d.set('שם ההורה',s.get('שם')||'');if(s.get('טלפון'))d.set('טלפון',"'"+s.get('טלפון'));d.set('אימייל',s.get('אימייל')||'');d.set('הערות','פנייה מהאתר (השאירו פרטים): '+(s.get('הודעה')||''));if(!navigator.sendBeacon(SHEET_URL,d))fetch(SHEET_URL,{method:'POST',body:d,mode:'no-cors',keepalive:true}).catch(()=>{})}setTimeout(()=>{location.href='thank-you.html'},300)});
 }</script>
+<a class="back-home" href="./" aria-label="חזרה לדף הבית"><span aria-hidden="true">→</span> חזרה לדף הבית</a>
+<script>(function(){var dirty=false,b=document.querySelector('.back-home');document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('form'))dirty=true},true);var s=document.getElementById('sig');if(s)s.addEventListener('pointerdown',function(){dirty=true});document.addEventListener('submit',function(){dirty=false},true);b.addEventListener('click',function(e){var d=document.getElementById('done');if(d&&!d.hidden)dirty=false;if(dirty&&!confirm('התחלתם למלא את הטופס. לצאת בלי לשלוח? מה שמילאתם יימחק.'))e.preventDefault()})})();</script>
 </body>
 </html>

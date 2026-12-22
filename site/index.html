@@ -144,9 +144,11 @@ section{padding:60px 0}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(min-width:901px){.tm .pp:nth-child(1){order:2}.tm .pp:nth-child(2){order:1}.tm .pp:nth-child(3){order:3}}
+.back-home{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:85;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;background:#0f1c3f;color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:2px solid #d6a843;cursor:pointer;box-shadow:0 8px 22px rgba(15,28,63,.3)}.back-home:hover{background:#20397a}.back-home:focus-visible{outline:3px solid #d6a843;outline-offset:2px}@media print{.back-home{display:none}}.back-home[hidden]{display:none}
 </style>
 </head>
 <body>
+<a class="back-home" id="backHome" href="#" data-t="home" hidden aria-label="חזרה לדף הבית"><span aria-hidden="true">→</span> חזרה לדף הבית</a>
 <a class="side-reg" href="register.html">רישום</a>
 <header>
 <div class="wrap">
@@ -241,10 +243,11 @@ section{padding:60px 0}
 
 
 <script>
-function show(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('nav a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===id));document.getElementById('nav').classList.remove('open');if(id==='videos'){const f=document.getElementById('vframe');if(!f.src)f.src=f.dataset.src}scrollTo(0,0);history.replaceState(null,'',id==='home'?location.pathname:'#'+id)}
+function show(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('nav a[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===id));document.getElementById('nav').classList.remove('open');if(id==='videos'){const f=document.getElementById('vframe');if(!f.src)f.src=f.dataset.src}scrollTo(0,0);var bh=document.getElementById('backHome');if(bh)bh.hidden=id==='home';if(!window.__pop){if(id==='home'){if(history.state&&history.state.t)history.back();else history.replaceState(null,'',location.pathname)}else if(location.hash!=='#'+id){if(history.state&&history.state.t)history.replaceState({t:id},'','#'+id);else history.pushState({t:id},'','#'+id)}}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){e.preventDefault();show(t.dataset.t)}});
 document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
-const h=location.hash.slice(1);if(['videos','team','contact'].includes(h))show(h);
+const h=location.hash.slice(1);if(['videos','team','contact'].includes(h)){history.replaceState(null,'',location.pathname);history.pushState({t:h},'','#'+h);window.__pop=1;show(h);window.__pop=0}
+addEventListener('popstate',()=>{const t=location.hash.slice(1);window.__pop=1;show(['videos','team','contact'].includes(t)?t:'home');window.__pop=0});
 </script>
 </body>
 </html>

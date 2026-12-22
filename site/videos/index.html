@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סרטוני יסודי התורה</title>
+<meta name="description" content="רגעים מהחיים בבית הספר · יסודי התורה רעננה">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3159;--navy2:#2b4378;--gold:#c8a82e;--sky:#84d3ec;--bg:#f6f4ee;--card:#fff;--ink:#1d2433;--muted:#6b7385}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:36px 20px 70px;text-align:center;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.logo{width:150px;background:#fff;border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+h1{font-size:clamp(30px,6vw,46px);margin:18px 0 6px;font-weight:800;letter-spacing:.5px}
+.sub{color:#dfe6f5;font-size:17px;margin:0}
+.goldline{width:90px;height:5px;background:var(--gold);border-radius:3px;margin:14px auto 0}
+main{max-width:1100px;margin:-30px auto 40px;padding:0 16px;position:relative;z-index:2}
+.section-title{font-size:22px;font-weight:700;color:var(--navy);margin:34px 4px 14px;display:flex;align-items:center;gap:10px}
+.section-title::before{content:"";width:6px;height:24px;background:var(--gold);border-radius:3px}
+.featured{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:22px;background:var(--card);border-radius:22px;padding:18px;box-shadow:0 8px 28px rgba(31,49,89,.12);align-items:center}
+.featured .thumb{aspect-ratio:9/16}
+.featured h2{margin:0 0 8px;font-size:30px;color:var(--navy)}
+.featured p{color:var(--muted);line-height:1.7;margin:0 0 16px}
+.badge{display:inline-block;background:#fbf4dc;color:#8a6d0f;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(31,49,89,.10);display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:9/14;background:#ccd;cursor:pointer;overflow:hidden;border-radius:14px}
+.card .thumb{border-radius:0}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(to top,rgba(15,25,50,.55),rgba(0,0,0,0) 55%)}
+.play span{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.play span::after{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent var(--navy);margin-left:5px}
+.dur{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:3px 8px;border-radius:8px}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{margin:0;font-size:17px;color:var(--navy);line-height:1.35}
+.info small{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+button{font-family:inherit;border:0;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer;flex:1}
+.b-play{background:var(--navy);color:#fff}
+.b-dl{background:#fbf4dc;color:#7a600b}
+.b-dl[disabled]{opacity:.5;cursor:default}
+.b-wa{background:#25d366;color:#fff;flex-basis:100%}
+.staff{background:linear-gradient(135deg,#fff,#f3f6fc);border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(31,49,89,.10);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.staff h3{margin:0 0 6px;color:var(--navy);font-size:20px}.staff p{margin:0;color:var(--muted);line-height:1.6}
+.staff a.up{background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px;white-space:nowrap}
+.urlbox{direction:ltr;font-size:12px;color:var(--muted);word-break:break-all;margin-top:6px}
+#wa{position:fixed;inset:0;background:rgba(10,16,32,.75);display:none;align-items:flex-end;justify-content:center;z-index:70}
+#wa.on{display:flex}
+#wa .sheet{background:#fff;width:min(520px,100%);border-radius:22px 22px 0 0;padding:22px 20px 26px}
+#wa h3{margin:0 0 4px;color:var(--navy)}#wa ol{padding-right:20px;line-height:1.9;color:var(--ink);margin:10px 0 16px}
+#wa .row{display:flex;gap:8px}
+.note{background:#fff;border-radius:16px;padding:16px 18px;color:var(--muted);line-height:1.7;margin-top:30px;border-right:5px solid var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:20px 0 40px}
+#modal{position:fixed;inset:0;background:rgba(10,16,32,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.on{display:flex}
+#modal .box{width:min(420px,100%);display:flex;flex-direction:column;gap:10px}
+#modal video{width:100%;max-height:78vh;border-radius:16px;background:#000}
+#modal .row{display:flex;gap:8px}
+#mtitle{color:#fff;text-align:center;font-weight:700;font-size:17px;min-height:22px}
+#mcount{color:#c9d3ea;text-align:center;font-size:13px}
+.b-nav{background:rgba(255,255,255,.15);color:#fff;flex:0 0 52px;font-size:18px}
+.playall{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--gold);color:#1f3159;font-weight:800;font-size:17px;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.playall span{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #1f3159}
+.b-close{background:#fff;color:var(--navy)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .3s;z-index:60;pointer-events:none}
+#toast.on{opacity:1}
+@media(max-width:640px){.featured{grid-template-columns:1fr}.featured .thumb{max-width:260px;margin:0 auto;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.png" alt="יסודי התורה – לגדול בדרך ערך">
+  <h1>סרטוני יסודי התורה</h1>
+  <p class="sub">רגעים מהחיים בבית הספר · לצפייה, להורדה ולשיתוף</p>
+  <div class="goldline"></div>
+  <button class="playall" id="playall"><span></span>ניגון כל הסרטונים ברצף</button>
+</header>
+<main>
+  <div class="section-title">הסרטון של השבוע</div>
+  <div class="featured" id="featured"></div>
+  <div class="section-title">כל הסרטונים</div>
+  <div class="grid" id="grid"></div>
+  <div class="section-title">לצוות – שליחת תמונות וסרטונים</div>
+  <div class="staff"><div style="flex:1;min-width:220px"><h3>יש לכם תמונות או סרטונים מהיום?</h3><p>מעלים לתיקייה המשותפת. כל אירוע בתיקייה משלו, עם שם האירוע והכיתה.</p>
+  <div class="urlbox">https://drive.google.com/drive/folders/1pP0Q8XWdYXAdQORnc4SzkXAgSAqjgYpv</div></div>
+  <a class="up" href="https://drive.google.com/drive/folders/1pP0Q8XWdYXAdQORnc4SzkXAgSAqjgYpv" target="_blank" rel="noopener">פתיחת תיקיית ההעלאה</a></div>
+  <div class="note">הסרטונים מותאמים לטלפון ולסטטוס בוואטסאפ. לחיצה על <b>הורדה</b> שומרת את הסרטון במכשיר, ומשם אפשר לשתף אותו.</div>
+</main>
+<footer>יסודי התורה רעננה · ת״ת ובית יעקב · לגדול בדרך ערך</footer>
+<div id="modal"><div class="box"><div id="mtitle"></div><video id="player" controls playsinline></video><div id="mcount"></div>
+<div class="row"><button class="b-nav" id="mnext" title="הבא">‹</button><button class="b-nav" id="mprev" title="הקודם">›</button><button class="b-dl" id="mdl">הורדה</button><button class="b-close" id="mclose">סגירה</button></div></div></div>
+<div id="toast"></div>
+<div id="wa"><div class="sheet"><h3>העלאה לסטטוס בוואטסאפ ביזנס</h3><small id="waname" style="color:var(--muted)"></small>
+<ol><li>לוחצים <b>שמירה ושיתוף</b>: באייפון ייפתח חלון שיתוף, באנדרואיד הסרטון יישמר בגלריה.</li>
+<li>באייפון: בוחרים <b>WhatsApp Business</b> ואז <b>הסטטוס שלי</b>.</li>
+<li>באנדרואיד: פותחים את וואטסאפ ביזנס ← <b>עדכונים</b> ← <b>+</b> בסטטוס ← בוחרים את הסרטון מהגלריה.</li></ol>
+<div class="row"><button class="b-wa" id="wasave" style="flex:2">שמירה ושיתוף</button><button class="b-close" id="waclose" style="flex:1;background:#eef1f7">סגירה</button></div>
+<p style="font-size:13px;color:var(--muted);margin:12px 0 0">וואטסאפ לא מאפשר לאתר לפרסם סטטוס ישירות, ולכן הסרטון נשמר קודם במכשיר.</p></div></div>
+<script>
+let V=[];
+let dl=null;
+
+async function plainDownload(v){
+  const name=v.t.replace(/[\\/:*?"<>|׳״]/g,'')+'.mp4';
+  try{const blob=await (await fetch('v/'+v.id+'.mp4')).blob();
+    const file=new File([blob],name,{type:'video/mp4'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+    const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('הסרטון נשמר')}
+  catch(e){if(e&&e.name==='AbortError')return;const a=document.createElement('a');a.href='v/'+v.id+'.mp4';a.download=name;a.target='_blank';document.body.append(a);a.click();a.remove()}
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+async function download(v,btn){
+  const old=btn.textContent;btn.disabled=true;btn.textContent='מכין…';
+  if(!dl){try{await plainDownload(v)}finally{btn.disabled=false;btn.textContent=old}return}
+  try{const blob=await (await fetch('v/'+v.id+'.mp4')).blob();
+    await dl.save({filename:v.t.replace(/[\\/:*?"<>|׳״]/g,'')+'.mp4',data:blob});toast('הסרטון נשמר')}
+  catch(e){if(e&&e.code==='declined')toast('ההורדה בוטלה');else toast('לא הצלחנו להוריד, נסו שוב')}
+  finally{btn.disabled=false;btn.textContent=old}
+}
+async function shareVid(v,btn){
+  const name=v.t.replace(/[\\/:*?"<>|׳״]/g,'')+'.mp4';const url=new URL('v/'+v.id+'.mp4',location.href).href;
+  const old=btn.textContent;btn.disabled=true;btn.textContent='מכין…';
+  try{
+    if(navigator.canShare){const blob=await (await fetch('v/'+v.id+'.mp4')).blob();const file=new File([blob],name,{type:'video/mp4'});
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:v.t});return}}
+    if(navigator.share){await navigator.share({title:v.t,url});return}
+    window.open('https://wa.me/?text='+encodeURIComponent(v.t+' '+url),'_blank');
+  }catch(e){if(!(e&&e.name==='AbortError'))window.open('https://wa.me/?text='+encodeURIComponent(v.t+' '+url),'_blank')}
+  finally{btn.disabled=false;btn.textContent=old}
+}
+let waV=null;const wa=document.getElementById('wa');
+function waOpen(v){waV=v;document.getElementById('waname').textContent=v.t;wa.classList.add('on')}
+document.getElementById('waclose').onclick=()=>wa.classList.remove('on');wa.onclick=e=>{if(e.target===wa)wa.classList.remove('on')};
+document.getElementById('wasave').onclick=e=>waV&&download(waV,e.currentTarget);
+let cur=null,loop=false;const modal=document.getElementById('modal'),player=document.getElementById('player');
+function show(v){cur=v;player.src='v/'+v.id+'.mp4';player.poster='p/'+v.id+'.jpg';document.getElementById('mtitle').textContent=v.t;
+ document.getElementById('mcount').textContent=loop?('ניגון ברצף · '+(V.indexOf(v)+1)+' מתוך '+V.length+' · חוזר מההתחלה בסוף'):'';
+ modal.classList.add('on');player.play().catch(()=>{})}
+function open(v){loop=false;show(v)}
+function step(d){const i=(V.indexOf(cur)+d+V.length)%V.length;show(V[i])}
+player.addEventListener('ended',()=>{if(loop)step(1)});
+document.getElementById('playall').onclick=()=>{loop=true;show(V[0])};
+document.getElementById('mnext').onclick=()=>step(1);document.getElementById('mprev').onclick=()=>step(-1);
+function close(){loop=false;player.pause();player.removeAttribute('src');player.load();modal.classList.remove('on')}
+document.getElementById('mclose').onclick=close;modal.onclick=e=>{if(e.target===modal)close()};
+document.getElementById('mdl').onclick=e=>cur&&download(cur,e.currentTarget);
+function thumb(v){const d=document.createElement('div');d.className='thumb';d.innerHTML=`<img src="p/${v.id}.jpg" alt="" loading="lazy"><div class="play"><span></span></div>${v.dur?`<div class="dur">${esc(v.dur)}</div>`:""}`;d.onclick=()=>open(v);return d}
+function btns(v){const r=document.createElement('div');r.className='btns';const p=document.createElement('button');p.className='b-play';p.textContent='צפייה';p.onclick=()=>open(v);const b=document.createElement('button');b.className='b-dl';b.textContent='הורדה';b.onclick=()=>download(v,b);const w=document.createElement('button');w.className='b-wa';w.textContent='שיתוף';w.onclick=()=>shareVid(v,w);r.append(p,b,w);return r}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){
+const f=V.find(v=>v.featured)||V[0],F=document.getElementById('featured');
+if(!f){F.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)">הסרטונים החדשים יעלו לכאן בקרוב</div>';document.getElementById('playall').style.display='none'}
+else{F.append(thumb(f));const fi=document.createElement('div');fi.innerHTML=`<span class="badge">חדש · ${esc(f.when)}</span><h2>${esc(f.t)}</h2><p>${esc(f.d||'')}</p>`;fi.append(btns(f));F.append(fi);}
+const G=document.getElementById('grid');
+V.filter(v=>v!==f).forEach(v=>{const c=document.createElement('div');c.className='card';c.append(thumb(v));const i=document.createElement('div');i.className='info';i.innerHTML=`<h3>${esc(v.t)}</h3><small>${esc(v.when)}</small>`;i.append(btns(v));c.append(i);G.append(c)});
+}
+fetch('videos.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{V=(Array.isArray(list)?list:[]).filter(v=>v&&v.id&&!v.hidden);renderAll()})
+ .catch(()=>{document.getElementById('featured').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)">לא הצלחנו לטעון את רשימת הסרטונים. נסו לרענן.</div>';document.getElementById('playall').style.display='none'});
+</script>
+</body>
+</html>

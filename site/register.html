@@ -431,7 +431,7 @@ section{padding:80px 0}
 <div>מוסד של החינוך העצמאי</div>
 <div>רח׳ הר סיני 28, רעננה • <a href="tel:+97297746101">09-7746101</a></div>
 <div class="bl">סיעתא דשמיא ובברכת שנת לימודים פוריה</div>
-<a href="./">חזון ותקנון בית הספר</a>
+<a href="https://yesodei-hatorah.netlify.app/">חזון ותקנון בית הספר</a>
 </footer>
 
 <a class="btn dock" href="#register">להרשמה לתשפ״ח</a>
@@ -455,6 +455,9 @@ const f=document.getElementById('regForm');
 // באתר ב-Cloudflare אין טופסי Netlify: שולחים רק לגיליון ועוברים לדף התודה.
 const onNetlify=/\.netlify\.app$/.test(location.hostname);
 if(f&&SHEET_URL)f.addEventListener('submit',e=>{const d=new URLSearchParams(new FormData(f));if(!d.get('bot-field')){if(d.get('טלפון'))d.set('טלפון',"'"+d.get('טלפון'));if(!navigator.sendBeacon(SHEET_URL,d))fetch(SHEET_URL,{method:'POST',body:d,mode:'no-cors',keepalive:true}).catch(()=>{})}if(!onNetlify){e.preventDefault();setTimeout(()=>{location.href='thank-you.html'},300)}});
+// טופס "השאירו פרטים": מחוץ ל-Netlify נשלח לאותו גיליון, מסומן כפנייה מהאתר.
+const c=document.getElementById('contactForm');
+if(c&&SHEET_URL&&!onNetlify)c.addEventListener('submit',e=>{e.preventDefault();const s=new FormData(c);if(!s.get('bot-field')){const d=new URLSearchParams();d.set('שם ההורה',s.get('שם')||'');if(s.get('טלפון'))d.set('טלפון',"'"+s.get('טלפון'));d.set('אימייל',s.get('אימייל')||'');d.set('הערות','פנייה מהאתר (השאירו פרטים): '+(s.get('הודעה')||''));if(!navigator.sendBeacon(SHEET_URL,d))fetch(SHEET_URL,{method:'POST',body:d,mode:'no-cors',keepalive:true}).catch(()=>{})}setTimeout(()=>{location.href='thank-you.html'},300)});
 }</script>
 </body>
 </html>

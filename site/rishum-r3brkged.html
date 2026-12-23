@@ -56,7 +56,7 @@ input:user-invalid,select:user-invalid{border-color:#b3261e}
 <footer>רח׳ הר סיני 28, רעננה<br>טלפון וואטסאפ: <a href="tel:+97297746101" dir="ltr">09-7746101</a></footer>
 <script>{
 /* כתובת הסקריפט של גיליון הרישום הסגור. כל עוד היא ריקה, הדף הוא טיוטה ולא שולח דבר. */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbwxxvMNBPTV58p9p8zT2wVqkylngn1LEFGioJwgt7YOraoEd3nv_lhM0D_JIJDCl5Kwwg/exec';
 const $=i=>document.getElementById(i),f=$('f'),by=n=>f.elements[n];$('draft').hidden=!!SHEET_URL;
 /* ספרת ביקורת של תעודת זהות */
 const idOk=v=>{v=v.trim();if(!/^\d{5,9}$/.test(v))return false;return[...v.padStart(9,'0')].reduce((s,c,i)=>{const x=c*(i%2+1);return s+(x>9?x-9:x)},0)%10===0};

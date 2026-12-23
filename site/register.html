@@ -222,6 +222,14 @@ section{padding:80px 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.motto span,.hero .txt>*,.seal{opacity:1!important;transform:none!important}.steps::before{transform:none}html{scroll-behavior:auto}}
 @media(min-width:761px){.tm .pp:nth-child(1){order:2}.tm .pp:nth-child(2){order:1}.tm .pp:nth-child(3){order:3}}
 .back-home{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:85;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;background:#0f1c3f;color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:2px solid #d6a843;cursor:pointer;box-shadow:0 8px 22px rgba(15,28,63,.3)}.back-home:hover{background:#20397a}.back-home:focus-visible{outline:3px solid #d6a843;outline-offset:2px}@media print{.back-home{display:none}}@media(max-width:760px){.back-home{bottom:calc(84px + env(safe-area-inset-bottom));min-height:46px;font-size:16px;padding:0 16px}}
+/* hero: whole photo visible, text below it */
+.hero{display:block;min-height:0;padding:84px 0 150px;background:#0f1c3f}
+.hero::before,.hero .spark,.hero .cue{display:none}
+.hero .bg{position:static}
+.hero .bg img{display:block;width:min(100%,185vh);height:auto;margin:0 auto;object-fit:contain;animation:none}
+.hero .wrap{padding-top:36px}
+.seal{bottom:200px}
+@media(max-width:760px){.hero{min-height:0;padding:74px 0 120px}.hero .wrap{padding-top:24px}}
 </style>
 </head>
 <body>
@@ -241,7 +249,7 @@ section{padding:80px 0}
 </header>
 
 <div class="hero">
-<div class="bg"><img src="images/hero-hanukkah-event.jpg" alt="אירוע החנוכה של יסודי התורה באולם, עם הורים ותלמידים"></div>
+<div class="bg"><img src="images/yard-gathering.jpg" alt="תלמידי יסודי התורה יושבים יחד בחצר בית הספר" width="1600" height="639"></div>
 <span class="spark" style="top:18%;right:9%">✦</span><span class="spark" style="top:62%;right:46%;font-size:12px;animation-delay:1.6s">✦</span><span class="spark" style="top:30%;left:38%;font-size:20px;animation-delay:3.1s">✦</span><span class="spark" style="top:74%;left:8%;font-size:22px;animation-delay:4.4s">✦</span><span class="spark" style="top:12%;left:20%;font-size:14px;animation-delay:5.5s">✦</span>
 <div class="wrap" style="width:100%">
 <div class="txt">

@@ -145,6 +145,13 @@ section{padding:60px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(min-width:901px){.tm .pp:nth-child(1){order:2}.tm .pp:nth-child(2){order:1}.tm .pp:nth-child(3){order:3}}
 .back-home{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:85;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;background:#0f1c3f;color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:2px solid #d6a843;cursor:pointer;box-shadow:0 8px 22px rgba(15,28,63,.3)}.back-home:hover{background:#20397a}.back-home:focus-visible{outline:3px solid #d6a843;outline-offset:2px}@media print{.back-home{display:none}}.back-home[hidden]{display:none}
+/* hero: whole photo visible, text below it */
+.hero{padding:0 0 64px;background:#0f1c3f}
+.hero::before{display:none}
+.hero>img{position:static;display:block;width:100%;height:auto;margin:0 auto;object-fit:contain;z-index:auto;animation:none}
+.hero .wrap{padding-top:34px}
+@media(min-width:901px){.hero>img{width:min(100%,185vh)}.side-reg{top:82%}}
+@media(max-width:900px){.hero{padding-bottom:48px}.hero .wrap{padding-top:24px}}
 </style>
 </head>
 <body>
@@ -168,7 +175,7 @@ section{padding:60px 0}
 <main>
 <div class="tab on" id="home">
 <div class="hero">
-<img src="images/yard-gathering.jpg" alt="תלמידי יסודי התורה יושבים יחד בחצר בית הספר" style="object-position:20% 50%">
+<img src="images/yard-gathering.jpg" alt="תלמידי יסודי התורה יושבים יחד בחצר בית הספר" width="1600" height="639">
 <div class="wrap">
 <h1>יסודי התורה <em>רעננה</em></h1>
 <p>תלמוד תורה ובית יעקב. כאן גדלים בדרך ערך, עם תורה, מידות טובות ויחס אישי לכל ילד.</p>

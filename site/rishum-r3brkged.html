@@ -69,7 +69,7 @@ f.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{['�
 const today=new Date(),iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
 ['תלמיד - ','הורה 1 - ','הורה 2 - '].forEach(p=>{by(p+'תאריך לידה').max=iso;by(p+'תאריך עליה').max=iso});
 /* מסמכים: תמונה מוקטנת בדפדפן ל-JPEG, קובץ PDF נשלח כמו שהוא */
-const DOCS_REQUIRED=false,MAX_FILES=2,MAX_FILE=3e6,MAX_ALL=12e6;let busy=0;const docs=[];
+const DOCS_REQUIRED=true,MAX_FILES=2,MAX_FILE=3e6,MAX_ALL=12e6;let busy=0;const docs=[];
 const b64=bl=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(bl)});
 const shrink=async file=>{const u=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
   const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw 0;const k=document.createElement('canvas'),x=k.getContext('2d');let out;

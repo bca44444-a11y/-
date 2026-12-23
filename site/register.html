@@ -222,14 +222,17 @@ section{padding:80px 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.motto span,.hero .txt>*,.seal{opacity:1!important;transform:none!important}.steps::before{transform:none}html{scroll-behavior:auto}}
 @media(min-width:761px){.tm .pp:nth-child(1){order:2}.tm .pp:nth-child(2){order:1}.tm .pp:nth-child(3){order:3}}
 .back-home{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:85;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;background:#0f1c3f;color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:2px solid #d6a843;cursor:pointer;box-shadow:0 8px 22px rgba(15,28,63,.3)}.back-home:hover{background:#20397a}.back-home:focus-visible{outline:3px solid #d6a843;outline-offset:2px}@media print{.back-home{display:none}}@media(max-width:760px){.back-home{bottom:calc(84px + env(safe-area-inset-bottom));min-height:46px;font-size:16px;padding:0 16px}}
-/* hero: whole photo visible, text below it */
-.hero{display:block;min-height:0;padding:84px 0 150px;background:#0f1c3f}
-.hero::before,.hero .spark,.hero .cue{display:none}
-.hero .bg{position:static}
-.hero .bg img{display:block;width:min(100%,185vh);height:auto;margin:0 auto;object-fit:contain;animation:none}
-.hero .wrap{padding-top:36px}
+/* hero: photo pans slowly across all the pupils, text over its lower part */
+.hero{--h:min(46vw,84svh);display:block;min-height:0;background:#0f1c3f;overflow:hidden}
+.hero .bg{position:absolute;inset:auto 0 auto 0;top:74px;height:var(--h);z-index:-2;overflow:hidden}
+.hero .bg img{position:absolute;left:0;top:0;height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;transform-origin:100% 40%;animation:pan 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes pan{0%,6%{transform:translateX(0) scale(1)}94%,100%{transform:translateX(calc(100vw - 100%)) scale(1.05)}}
+.hero::before{display:block;inset:auto 0 auto 0;top:74px;height:calc(var(--h) + 1px);z-index:-1;background:linear-gradient(0deg,#0f1c3f 0%,rgba(15,28,63,.55) 22%,transparent 48%),linear-gradient(to top left,rgba(15,28,63,.9) 8%,rgba(15,28,63,.45) 42%,transparent 62%)}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(15,28,63,.65)}
+.hero .spark,.hero .cue{display:none}
 .seal{bottom:200px}
-@media(max-width:760px){.hero{min-height:0;padding:74px 0 120px}.hero .wrap{padding-top:24px}}
+@media(min-width:761px){.hero{padding:calc(74px + var(--h)*.38) 0 150px}.hero h1{font-size:clamp(2.6rem,5.2vw,4.2rem)}}
+@media(max-width:760px){.hero{--h:88vw;padding:calc(74px + var(--h)*.84) 0 120px}.hero::before{background:linear-gradient(0deg,#0f1c3f 0%,rgba(15,28,63,.6) 14%,transparent 36%)}}
 </style>
 </head>
 <body>

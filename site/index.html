@@ -141,7 +141,20 @@ section{padding:60px 0}
 .sv .more{margin-top:auto;font-weight:800;color:var(--n7);cursor:pointer}
 @media(max-width:1000px){.svc{grid-template-columns:1fr 1fr;gap:16px}}
 @media(max-width:560px){.svc{grid-template-columns:1fr}}
-
+.doing{margin-top:34px;display:grid;gap:30px}
+.dg{background:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 34px rgba(15,28,63,.1)}
+.dg .hd{display:flex;align-items:center;gap:12px;margin:0 4px 16px}
+.dg .hd b{font-family:'Frank Ruhl Libre',serif;font-size:1.6rem;color:var(--n9)}
+.dg .hd i{font-style:normal;font-size:.85rem;font-weight:800;padding:3px 14px;border-radius:999px;background:var(--n7);color:#fff}
+.dg.by .hd i{background:var(--g);color:var(--n9)}
+.dg .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:12px}
+.dg figure{margin:0;position:relative;border-radius:16px;overflow:hidden}
+.dg figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.dg figure:hover img{transform:scale(1.06)}
+.dg figure.a{grid-column:span 2;grid-row:span 2}
+.dg figure.w{grid-column:span 2}
+.dg figcaption{position:absolute;inset:auto 0 0 0;padding:22px 14px 10px;color:#fff;font-weight:700;font-size:.92rem;background:linear-gradient(transparent,rgba(15,28,63,.82))}
+@media(max-width:700px){.dg{padding:14px}.dg .gr{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:8px}.dg figure.a{grid-row:span 2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(min-width:901px){.tm .pp:nth-child(1){order:2}.tm .pp:nth-child(2){order:1}.tm .pp:nth-child(3){order:3}}
 .back-home{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:85;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;background:#0f1c3f;color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:2px solid #d6a843;cursor:pointer;box-shadow:0 8px 22px rgba(15,28,63,.3)}.back-home:hover{background:#20397a}.back-home:focus-visible{outline:3px solid #d6a843;outline-offset:2px}@media print{.back-home{display:none}}.back-home[hidden]{display:none}
@@ -195,6 +208,22 @@ section{padding:60px 0}
 <a class="art" href="https://yesodei-hatorah.netlify.app/" target="_blank" rel="noopener"><div class="pic"><img src="images/fathers-sons.jpg" alt="אבות ובנים לומדים יחד" style="object-position:50% 35%"><span class="cat">חזון ותקנון</span></div><div class="txt"><h3>החזון והתקנון שלנו</h3><p>על מה בית הספר עומד, הדרך החינוכית שלנו והתקנון לחתימת ההורים.</p><span class="more">לקריאה ←</span></div></a>
 <a class="art" data-t="videos" href="#videos"><div class="pic"><img src="images/yachdav-day.jpg" alt="יום שיא של תנועת הנוער יחדיו"><span class="cat">חוויות</span></div><div class="txt"><h3>טיולים, ימי שיא ותנועת הנוער</h3><p>הצד החברתי של בית הספר: פעילויות, טיולים ושמחה.</p><span class="more">לסרטונים ←</span></div></a>
 <a class="art" data-t="contact" href="#contact"><div class="pic"><img src="images/chumash-party.jpg" alt="מסיבת חומש"><span class="cat">צור קשר</span></div><div class="txt"><h3>יש לכם שאלה?</h3><p>טלפון, ווטסאפ ומייל של המזכירות, בהר סיני 28 ברעננה.</p><span class="more">לפרטי הקשר ←</span></div></a>
+</div>
+<h2 style="margin-top:56px">הנעשה <em>בבית הספר</em></h2>
+<p class="sub">רגעים מהלימוד, מהחגים ומהפעילויות.</p>
+<div class="doing">
+<div class="dg tt"><div class="hd"><i>ת״ת</i><b>הנעשה בת״ת</b></div><div class="gr">
+<figure class="a"><img src="images/tt-animal-coats.jpg" alt="תלמידים בשיעור על מעילי החיות" loading="lazy"><figcaption>למדנו על מעילי החיות</figcaption></figure>
+<figure class="w"><img src="images/tt-kamatz-party.jpg" alt="מסיבת קמץ פתח בכיתה א׳" loading="lazy" style="object-position:50% 40%"><figcaption>מסיבת קמץ פתח • כיתה א׳</figcaption></figure>
+<figure><img src="images/tt-sports.jpg" alt="שיעור ספורט" loading="lazy" style="object-position:50% 75%"><figcaption>שיעור ספורט • כיתה ג׳</figcaption></figure>
+<figure><img src="images/tt-hallel.jpg" alt="הלל מוזיקלי בראש חודש" loading="lazy" style="object-position:30% 40%"><figcaption>הלל מוזיקלי בראש חודש</figcaption></figure>
+</div></div>
+<div class="dg by"><div class="hd"><i>בית יעקב</i><b>הנעשה בבית יעקב</b></div><div class="gr">
+<figure class="a"><img src="images/by-feathers-lesson.jpg" alt="תלמידות לומדות על סוגי נוצות" loading="lazy" style="object-position:60% 50%"><figcaption>למדנו על סוגי נוצות</figcaption></figure>
+<figure class="w"><img src="images/by-class-6.jpg" alt="פינוק בכיתה ו׳" loading="lazy" style="object-position:50% 35%"><figcaption>פינוק בכיתה ו׳</figcaption></figure>
+<figure><img src="images/by-balloons.jpg" alt="פעילות בלונים בצהרון" loading="lazy" style="object-position:50% 40%"><figcaption>פעילות בלונים בצהרון</figcaption></figure>
+<figure><img src="images/by-hanukkah-table.jpg" alt="תלמידות במסיבת חנוכה" loading="lazy" style="object-position:20% 20%"><figcaption>מסיבת חנוכה</figcaption></figure>
+</div></div>
 </div>
 <h2 style="margin-top:56px">שירותים <em>להורים</em></h2>
 <p class="sub">מה שמלווה את היום של הילד, מהבוקר ועד אחרי הצהריים.</p>
